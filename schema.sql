@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS assignment5;
+USE assignment5;
+
+CREATE TABLE IF NOT EXISTS bus_pass (
+    pass_id VARCHAR(20) PRIMARY KEY,
+    reg_no VARCHAR(20) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    route_no INT NOT NULL,
+    amount DOUBLE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(50) PRIMARY KEY,
+    pwd VARCHAR(100) NOT NULL
+);
+
+INSERT INTO users(id, pwd)
+VALUES ('student1', 'pass123')
+ON DUPLICATE KEY UPDATE pwd = VALUES(pwd);
